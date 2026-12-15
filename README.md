@@ -31,10 +31,27 @@ I'm a 2nd-year Computer Engineering student who likes building tools that make c
 ## 🧱 Built with
 
 - **HTML** for the content and sections
-- **CSS** for the dark theme, layout and responsive design
-- **JavaScript** for the subtle effects: typing roles, cursor glow, card spotlight, scroll fade-ins and skill bars
+- **CSS** for the layout, the Dusk gradient palette (rose to purple) and responsive design
+- **JavaScript** for the effects:
+  - a hero intro that slides in the headline, opens the arched photo and counts up the stats
+  - an animated dot wave in the hero, in the palette's colors
+  - a live bubble sort preview on the AlgoLens card
+  - a live Davao City clock
+  - a magnetic cursor: buttons lean toward the pointer
+  - soft fade-ins on scroll and filling skill bars
 
-No frameworks or build tools. It respects the "reduce motion" setting, so the effects turn off for anyone who has motion turned down.
+Fonts: Anton, Instrument Serif and Inter from Google Fonts. No frameworks or build tools. The cursor effect only runs on devices with a mouse, and every animation turns off for visitors who have "reduce motion" switched on.
+
+### Changing the look
+
+Two settings at the top of `index.html` control the style:
+
+```html
+<html lang="en" data-palette="dusk" data-cursor="magnetic">
+```
+
+- `data-palette`: `dusk`, `aurora`, `sunset` or `emerald`. Remove it for the blue Ocean palette.
+- `data-cursor`: `magnetic`, `ring`, `label`, `blend`, `crosshair`, `glow`, `trail`, `ribbon`, `constellation`, `pixel` or `none`
 
 ## 📁 Project structure
 
@@ -42,13 +59,21 @@ No frameworks or build tools. It respects the "reduce motion" setting, so the ef
 P1tch-Black.github.io/
 ├── index.html                  # Page content
 ├── css/
-│   └── style.css               # Styles and animations
+│   └── style.css               # Styles, palettes and animations
 ├── js/
-│   └── script.js               # Interactive effects
+│   ├── script.js               # Hero intro, wave, sorter, clock, scroll effects
+│   └── cursor.js               # Cursor effects
 ├── images/
-│   └── dave-john-ferras.webp   # Profile photo
+│   ├── dave-john-ferras.webp   # Profile photo
+│   ├── wave-navy.webp          # Wave texture for the dark panels
+│   └── og-preview.jpg          # Link preview image
 └── README.md
 ```
+
+## 🏷️ Versions
+
+- **v2.0:** redesign with a centered hero, Dusk gradient palette and magnetic cursor
+- **v1.0:** first version, dark theme with crimson accents
 
 ## 🚀 Run it locally
 
