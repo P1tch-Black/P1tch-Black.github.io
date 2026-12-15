@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="dusk" data-cursor="magnetic">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dave John Ferras · Computer Engineering Portfolio</title>
 <meta name="description" content="Portfolio of Dave John Ferras, Computer Engineering student at LPU Davao. Projects in Python, Java, electronics and data.">
-<!-- Link preview (Messenger, Facebook, LinkedIn, Discord, X) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://p1tch-black.github.io/">
 <meta property="og:title" content="Dave John Ferras · Computer Engineering Portfolio">
@@ -13,104 +12,174 @@
 <meta property="og:image" content="https://p1tch-black.github.io/images/og-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="dave.ferras · Computer Engineering Portfolio">
+<meta property="og:image:alt" content="Dave John Ferras · Computer and software engineer portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://p1tch-black.github.io/images/og-preview.jpg">
+<meta name="theme-color" content="#f9f7fb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-glow" id="glow"></div>
 
-<nav id="nav">
-  <a href="#top" class="logo">dave<span>.</span>ferras</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="Dave Ferras, back to top">Dave<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact" class="nav-cta">Contact me</a></li>
+    </ul>
+  </div>
 </nav>
 
-<main id="top">
+<main id="main">
+
 <!-- HERO -->
-<header class="hero">
-  <div class="wrap">
-    <div class="status reveal"><i></i>Open to internships &amp; student projects</div>
-    <h1 class="reveal">Hi, I'm <span class="grad">Dave John Ferras.</span></h1>
-    <div class="role reveal"><span>&gt; </span><b id="typed"></b><span class="caret"></span></div>
-    <p class="lead reveal">Computer Engineering student at LPU Davao. I build software that makes complicated things easier to see and understand, from algorithm visualizers to circuits on a breadboard.</p>
-    <div class="cta reveal">
-      <a href="#projects" class="btn btn-primary">View my work →</a>
-      <a href="https://github.com/P1tch-Black" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+<header class="hero" id="top">
+  <canvas class="hero-wave" id="heroWave" aria-hidden="true"></canvas>
+
+  <div class="wrap hero-c">
+    <div class="hero-top">
+      <span class="pill load" style="--d:0"><i></i>Open to internships</span>
+      <p class="hello load" style="--d:1">Hey, I'm Dave,</p>
     </div>
+
+    <h1 class="title">
+      <span class="line t-computer"><span class="load-up" style="--d:2">Computer</span></span>
+      <span class="line t-software"><span class="load-up serif" style="--d:3">&amp; software</span></span>
+      <span class="line t-engineer"><span class="load-up" style="--d:4">Engineer</span></span>
+    </h1>
+
+    <figure class="arch">
+      <div class="arch-frame">
+        <img class="arch-bg" src="images/wave-navy.webp" alt="" width="1200" height="750">
+        <img class="arch-photo" src="images/dave-john-ferras.webp" alt="Dave John Ferras in his LPU Davao uniform, smiling and making a peace sign" width="640" height="959">
+      </div>
+    </figure>
+
+    <div class="hero-left">
+      <p class="lead load" style="--d:5">2nd-year Computer Engineering student at LPU Davao. I build tools that make complicated things easy to see, from algorithm visualizers to circuits on a breadboard.</p>
+      <div class="cta load" style="--d:6">
+        <a href="#projects" class="btn btn-dark">See my projects</a>
+        <a href="https://github.com/P1tch-Black" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+      </div>
+    </div>
+
+    <dl class="hero-stats">
+      <div><dt><span class="count" data-to="6">0</span></dt><dd>projects so far</dd></div>
+      <div><dt><span class="count" data-to="3">0</span></dt><dd>languages I build with</dd></div>
+      <div><dt><span class="count" data-to="2">0</span><sup>nd</sup></dt><dd>year in BS CpE</dd></div>
+      <div><dt><span class="count" data-to="1">0</span></dt><dd>remote client role</dd></div>
+    </dl>
   </div>
-  <div class="scroll-hint">SCROLL</div>
 </header>
 
-<!-- ABOUT -->
-<section id="about">
+<!-- WHAT I DO -->
+<section class="services" aria-label="What I do">
+  <div class="wrap services-grid">
+    <div class="service reveal">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+      <h3>Software</h3><p>Desktop apps in Python and Java</p>
+    </div>
+    <div class="service reveal">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <h3>Data &amp; reporting</h3><p>Clean records and monthly reports</p>
+    </div>
+    <div class="service reveal">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+      <h3>Electronics</h3><p>Circuits tested stage by stage</p>
+    </div>
+    <div class="service reveal">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>
+      <h3>Visualization</h3><p>Algorithms you can watch run</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT (bento) -->
+<section id="about" class="section">
   <div class="wrap">
-    <div class="eyebrow reveal">01 / about</div>
-    <h2 class="reveal">A little about me</h2>
-    <div class="about-grid">
-      <figure class="photo reveal">
-        <img src="images/dave-john-ferras.webp" alt="Dave John Ferras in his LPU Davao uniform" width="640" height="959" loading="lazy">
-        <figcaption class="photo-tag"><b>Dave</b> · CpE @ LPU Davao</figcaption>
-      </figure>
-      <div class="about-text reveal">
-        <p>I'm a <strong>2nd-year Computer Engineering student</strong> at Lyceum of the Philippines University – Davao. I like working where hardware and software meet, and I learn best by building things and then explaining how they work.</p>
-        <p>Outside class, I work remotely as a <strong>virtual assistant</strong> for a US-based private lending business. I handle loan records, payment tracking and reports in Google Sheets. It taught me to be careful with data, keep records clean and write clearly for a client.</p>
-        <p>Right now I'm learning how to <strong>work with AI tools in a structured way</strong>: writing clear instructions, project notes and reusable workflows. I still type my own code and Git commands so I understand every line.</p>
-      <div class="facts">
-        <div class="fact"><span>based in</span><span>Davao City, Philippines</span></div>
-        <div class="fact"><span>school</span><span>LPU – Davao</span></div>
-        <div class="fact"><span>program</span><span>BS Computer Engineering</span></div>
-        <div class="fact"><span>year</span><span>2nd year</span></div>
-        <div class="fact"><span>focus</span><span>Software · Data · Electronics</span></div>
-        <div class="fact"><span>work</span><span>Remote Virtual Assistant</span></div>
-      </div>
-      </div>
+    <h2 class="section-title reveal">About <em>me</em></h2>
+    <div class="bento">
+      <article class="tile tile-intro reveal">
+        <p class="big">I like working where hardware and software meet, and I learn best by building things and then explaining how they work.</p>
+        <p>I'm a 2nd-year Computer Engineering student at Lyceum of the Philippines University – Davao. Outside class, I work remotely as a virtual assistant for a US-based private lending business, where I handle loan records, payment tracking and reports in Google Sheets. It taught me to keep data clean and write clearly for a client.</p>
+        <p>I'm also learning to work with AI tools in a structured way: clear instructions, project notes and reusable workflows. I still type my own code and Git commands so I understand every line.</p>
+      </article>
+
+      <article class="tile tile-place reveal">
+        <img src="images/wave-navy.webp" alt="" width="1200" height="750" loading="lazy">
+        <div class="place-body">
+          <span class="tile-label">Based in</span>
+          <strong>Davao City,<br>Philippines</strong>
+          <span class="clock"><span id="clock">--:--</span> local time</span>
+        </div>
+      </article>
+
+      <article class="tile tile-facts reveal">
+        <span class="tile-label">Studying</span>
+        <dl>
+          <div><dt>School</dt><dd>LPU – Davao</dd></div>
+          <div><dt>Program</dt><dd>BS Computer Engineering</dd></div>
+          <div><dt>Year</dt><dd>2nd year, BSCpE 2-1</dd></div>
+        </dl>
+      </article>
+
+      <article class="tile tile-work reveal">
+        <span class="tile-label">Working</span>
+        <strong>Remote virtual assistant</strong>
+        <p>Loan administration for a US-based private lending business</p>
+      </article>
+
+      <article class="tile tile-next reveal">
+        <span class="tile-label">Learning next</span>
+        <ul>
+          <li>Linux &amp; Git</li>
+          <li>Docker</li>
+          <li>Testing with pytest</li>
+          <li>Writing for AI tools</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills">
+<section id="skills" class="section section-navy">
   <div class="wrap">
-    <div class="eyebrow reveal">02 / skills</div>
-    <h2 class="reveal">What I work with</h2>
-    <p class="lead reveal">An honest checklist I keep updating as I learn, rated none → basic → intermediate → advanced.</p>
+    <h2 class="section-title reveal">What I <em>work with</em></h2>
+    <p class="section-lead reveal">An honest checklist I keep updating as I learn.</p>
     <div class="skills-grid">
-      <div class="panel reveal">
-        <h3><span class="ico">&lt;/&gt;</span>Programming</h3>
-        <div class="skill"><div class="skill-top"><span>Python</span><em>intermediate</em></div><div class="bar"><i data-w="65"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Java (OOP, JavaFX)</span><em>intermediate</em></div><div class="bar"><i data-w="58"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Data Structures &amp; Algorithms</span><em>intermediate</em></div><div class="bar"><i data-w="60"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>HTML &amp; CSS</span><em>basic</em></div><div class="bar"><i data-w="40"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>SQL</span><em>basic</em></div><div class="bar"><i data-w="25"></i></div></div>
+      <div class="skill-panel reveal">
+        <h3>Programming</h3>
+        <div class="skill"><div class="skill-top"><span>Python</span><em>intermediate</em></div><div class="bar"><i style="--w:65%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>Java (OOP, JavaFX)</span><em>intermediate</em></div><div class="bar"><i style="--w:58%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>Data Structures &amp; Algorithms</span><em>intermediate</em></div><div class="bar"><i style="--w:60%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>HTML &amp; CSS</span><em>basic</em></div><div class="bar"><i style="--w:40%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>SQL</span><em>basic</em></div><div class="bar"><i style="--w:25%"></i></div></div>
       </div>
-      <div class="panel reveal">
-        <h3><span class="ico">Σ</span>Data &amp; Analysis</h3>
-        <div class="skill"><div class="skill-top"><span>Microsoft Excel / Google Sheets</span><em>advanced</em></div><div class="bar"><i data-w="80"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Statistics (regression, χ², z-tests)</span><em>intermediate</em></div><div class="bar"><i data-w="55"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Numerical Methods</span><em>intermediate</em></div><div class="bar"><i data-w="55"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Data Visualization</span><em>basic</em></div><div class="bar"><i data-w="40"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Reporting &amp; Communication</span><em>intermediate</em></div><div class="bar"><i data-w="65"></i></div></div>
+      <div class="skill-panel reveal">
+        <h3>Data &amp; analysis</h3>
+        <div class="skill"><div class="skill-top"><span>Excel / Google Sheets</span><em>advanced</em></div><div class="bar"><i style="--w:80%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>Statistics</span><em>intermediate</em></div><div class="bar"><i style="--w:55%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>Numerical Methods</span><em>intermediate</em></div><div class="bar"><i style="--w:55%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>Data Visualization</span><em>basic</em></div><div class="bar"><i style="--w:40%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>Reporting &amp; Communication</span><em>intermediate</em></div><div class="bar"><i style="--w:65%"></i></div></div>
       </div>
-      <div class="panel reveal">
-        <h3><span class="ico">⚡</span>Hardware &amp; Tools</h3>
-        <div class="skill"><div class="skill-top"><span>Circuit building &amp; testing</span><em>intermediate</em></div><div class="bar"><i data-w="52"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Git &amp; GitHub</span><em>basic</em></div><div class="bar"><i data-w="42"></i></div></div>
-        <div class="skill" style="margin-top:22px">
-          <div class="tags">
-            <span class="tag">VS Code</span><span class="tag">NetBeans</span><span class="tag">Flet</span><span class="tag">Maven</span>
-            <span class="tag">Google Workspace</span><span class="tag">Canva</span><span class="tag">FigJam</span><span class="tag">Multimeter</span><span class="tag">Breadboarding</span>
-          </div>
+      <div class="skill-panel reveal">
+        <h3>Hardware &amp; tools</h3>
+        <div class="skill"><div class="skill-top"><span>Circuit building &amp; testing</span><em>intermediate</em></div><div class="bar"><i style="--w:52%"></i></div></div>
+        <div class="skill"><div class="skill-top"><span>Git &amp; GitHub</span><em>basic</em></div><div class="bar"><i style="--w:42%"></i></div></div>
+        <div class="tags">
+          <span>VS Code</span><span>NetBeans</span><span>Flet</span><span>Maven</span><span>Google Workspace</span><span>Canva</span><span>FigJam</span><span>Multimeter</span><span>Breadboarding</span>
         </div>
       </div>
     </div>
@@ -118,143 +187,123 @@
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects" class="section">
   <div class="wrap">
-    <div class="eyebrow reveal">03 / projects</div>
-    <h2 class="reveal">Things I've built</h2>
-    <p class="lead reveal">School projects and labs I'm proud of, each one a step up from the last.</p>
-    <div class="projects">
+    <h2 class="section-title reveal">Things <em>I've built</em></h2>
+    <p class="section-lead reveal">School projects and labs I'm proud of, each one a step up from the last.</p>
 
-      <article class="card featured reveal">
-        <div class="card-head"><span class="kind">Featured · DSA Final Project</span><span class="badge done">completed</span></div>
-        <h3>AlgoLens: Algorithm Visualizer</h3>
-        <p>An interactive desktop app that animates data structures and algorithms step by step, so students can actually see what's happening inside the code.</p>
+    <article class="feature reveal">
+      <div class="feature-copy">
+        <span class="kind">Featured · DSA final project</span>
+        <h3>AlgoLens</h3>
+        <p>An interactive desktop app that animates data structures and algorithms step by step, so students can see what's happening inside the code.</p>
         <ul>
           <li>Live code panel that highlights the line currently running</li>
-          <li>Playback controls and keyboard shortcuts to pause, step and replay</li>
-          <li>Custom UI with a branded splash screen in LPU school colors</li>
+          <li>Playback controls and shortcuts to pause, step and replay</li>
           <li>Modular design, so a new topic is one new logic file</li>
         </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Flet</span><span class="tag">DSA</span><span class="tag">UI/UX</span><span class="tag">Team project</span><span class="tag">MIT License</span></div>
-        <a class="card-link" href="https://github.com/P1tch-Black/Algo_Visualizer" target="_blank" rel="noopener">View repository ↗</a>
-      </article>
+        <div class="tags"><span>Python</span><span>Flet</span><span>DSA</span><span>Team project</span></div>
+        <a class="btn btn-light" href="https://github.com/P1tch-Black/Algo_Visualizer" target="_blank" rel="noopener">View repository</a>
+      </div>
+      <div class="sorter" id="sorter" aria-label="Animated bubble sort, like the visualizations in AlgoLens" role="img">
+        <div class="sorter-bars" id="sorterBars"></div>
+        <div class="sorter-foot"><span>bubble_sort.py</span><span id="sorterStep">comparing…</span></div>
+      </div>
+    </article>
 
+    <div class="cards">
       <article class="card reveal">
-        <div class="card-head"><span class="kind">CPE 116 · Software Design</span><span class="badge wip">in planning</span></div>
+        <div class="card-head"><span class="kind">CPE 116 · Software Design</span><span class="badge wip">In planning</span></div>
         <h3>Laboratory Inventory Tracking System</h3>
-        <p>A web system for tracking equipment and supplies across campus laboratories, which currently have no shared tracking system.</p>
-        <ul>
-          <li>Picked through a weighted scoring matrix against 3 other ideas</li>
-          <li>Requirements gathered from lab technicians and custodians</li>
-          <li>Scoped as a 3-sprint MVP</li>
-        </ul>
-        <div class="tags"><span class="tag">System Design</span><span class="tag">Requirements</span><span class="tag">Web</span></div>
+        <p>A web system for tracking equipment and supplies across campus laboratories, which have no shared tracking system yet. Picked through a weighted scoring matrix, with requirements gathered from lab technicians and scoped as a 3-sprint MVP.</p>
+        <div class="tags"><span>System design</span><span>Requirements</span><span>Web</span></div>
       </article>
-
       <article class="card reveal">
-        <div class="card-head"><span class="kind">Electric Circuits</span><span class="badge done">completed</span></div>
+        <div class="card-head"><span class="kind">Electric Circuits</span><span class="badge">Completed</span></div>
         <h3>Variable Regulated DC Power Supply</h3>
-        <p>A bench power supply that turns 220V AC into an adjustable DC output, built and tested on a breadboard.</p>
-        <ul>
-          <li>Transformer, bridge rectifier and 2200µF filter stage</li>
-          <li>LM317 regulator, adjustable from about 1.25V to 16V</li>
-          <li>Built section by section and checked with a multimeter</li>
-        </ul>
-        <div class="tags"><span class="tag">LM317</span><span class="tag">Analog</span><span class="tag">Breadboard</span></div>
+        <p>A bench supply that turns 220V AC into adjustable DC: transformer, bridge rectifier, 2200µF filter and an LM317 regulator from about 1.25V to 16V, built and checked stage by stage.</p>
+        <div class="tags"><span>LM317</span><span>Analog</span><span>Breadboard</span></div>
       </article>
-
       <article class="card reveal">
-        <div class="card-head"><span class="kind">Numerical Methods</span><span class="badge done">completed</span></div>
+        <div class="card-head"><span class="kind">Numerical Methods</span><span class="badge">Completed</span></div>
         <h3>Root-Finding &amp; Error Analysis Toolkit</h3>
-        <p>Python programs and matching Excel workbooks that measure numerical error and find roots of equations.</p>
-        <ul>
-          <li>True and approximate error for π approximations and Taylor series</li>
-          <li>Bisection (10 iterations) vs. false position (4 iterations)</li>
-          <li>Excel formulas cross-checked against Python output</li>
-        </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">Math</span></div>
+        <p>Python programs and matching Excel workbooks that measure numerical error and compare bisection (10 iterations) against false position (4 iterations).</p>
+        <div class="tags"><span>Python</span><span>Excel</span><span>Math</span></div>
       </article>
-
       <article class="card reveal">
-        <div class="card-head"><span class="kind">Object-Oriented Programming</span><span class="badge done">completed</span></div>
+        <div class="card-head"><span class="kind">Object-Oriented Programming</span><span class="badge">Completed</span></div>
         <h3>JavaFX Login Interface</h3>
-        <p>A modern login screen built with FXML, CSS and a controller class, structured as a Maven project in NetBeans.</p>
-        <ul>
-          <li>Separate layout (FXML), styling (CSS) and logic (controller)</li>
-          <li>Fixed Java module and Maven main-class configuration</li>
-        </ul>
-        <div class="tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">Maven</span></div>
+        <p>A login screen built with FXML, CSS and a controller class, structured as a Maven project in NetBeans, with layout, styling and logic kept separate.</p>
+        <div class="tags"><span>Java</span><span>JavaFX</span><span>Maven</span></div>
       </article>
-
-      <article class="card featured reveal">
-        <div class="card-head"><span class="kind">Personal Project · Real-world use case</span><span class="badge">personal project</span></div>
+      <article class="card card-wide reveal">
+        <div class="card-head"><span class="kind">Personal project</span><span class="badge wip">In progress</span></div>
         <h3>Loan Management System</h3>
-        <p>A web app for managing a small lending business's loans, based on what I've learned doing loan administration as a virtual assistant. The goal is to move records, payments and balances out of scattered spreadsheets and into one place.</p>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Web App</span><span class="tag">Finance</span></div>
+        <p>A web app for managing a small lending business's loans, based on what I've learned doing loan administration. The goal is to move records, payments and balances out of scattered spreadsheets and into one place.</p>
+        <div class="tags"><span>TypeScript</span><span>Web app</span><span>Finance</span></div>
       </article>
-
     </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience">
+<section id="experience" class="section section-tight">
   <div class="wrap">
-    <div class="eyebrow reveal">04 / experience</div>
-    <h2 class="reveal">Where I've worked &amp; studied</h2>
+    <h2 class="section-title reveal">Work <em>&amp; study</em></h2>
     <div class="timeline">
-      <div class="tl reveal">
-        <div class="when">Present</div>
-        <h3>Virtual Assistant, Loan Administration</h3>
-        <div class="where">Remote · US-based private lending business</div>
-        <ul>
-          <li>Set up new loan records and apply payments in Google Sheets</li>
-          <li>Build the monthly loan report and audit sheets for missing or mismatched data</li>
-          <li>Design payment receipts in Canva and draft client emails</li>
-          <li>Send end-of-day reports and keep a time log</li>
-        </ul>
-      </div>
-      <div class="tl reveal">
-        <div class="when">Present</div>
-        <h3>BS Computer Engineering</h3>
-        <div class="where">Lyceum of the Philippines University – Davao</div>
-        <p>Coursework includes Data Structures &amp; Algorithms, Software Design, Object-Oriented Programming, Numerical Methods, Electric Circuits, Differential Equations, Engineering Data Analysis and Physics for Engineers.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LEARNING -->
-<section id="learning">
-  <div class="wrap">
-    <div class="eyebrow reveal">05 / now</div>
-    <h2 class="reveal">What I'm learning next</h2>
-    <div class="learn-grid">
-      <div class="learn reveal"><div class="num">01</div><h4>Linux &amp; Git</h4><p>Getting comfortable in the terminal and with branches.</p></div>
-      <div class="learn reveal"><div class="num">02</div><h4>Docker</h4><p>Packaging projects so they run the same everywhere.</p></div>
-      <div class="learn reveal"><div class="num">03</div><h4>Testing with pytest</h4><p>Writing tests that check results, not just code.</p></div>
-      <div class="learn reveal"><div class="num">04</div><h4>Writing for AI tools</h4><p>Clear project notes, instructions and reusable workflows.</p></div>
+      <article class="tl reveal">
+        <span class="when">Present</span>
+        <div>
+          <h3>Virtual Assistant, Loan Administration</h3>
+          <p class="where">Remote · US-based private lending business</p>
+          <ul>
+            <li>Set up new loan records and apply payments in Google Sheets</li>
+            <li>Build the monthly loan report and audit sheets for missing or mismatched data</li>
+            <li>Design payment receipts in Canva and draft client emails</li>
+            <li>Send end-of-day reports and keep a time log</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tl reveal">
+        <span class="when">Present</span>
+        <div>
+          <h3>BS Computer Engineering</h3>
+          <p class="where">Lyceum of the Philippines University – Davao</p>
+          <p>Coursework includes Data Structures &amp; Algorithms, Software Design, Object-Oriented Programming, Numerical Methods, Electric Circuits, Differential Equations, Engineering Data Analysis and Physics for Engineers.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="contact">
+<section id="contact" class="section section-tight">
   <div class="wrap">
-    <div class="eyebrow reveal">06 / contact</div>
-    <h2 class="reveal">Let's build something.</h2>
-    <p class="lead reveal">I'm open to internships, student collaborations and freelance work. The fastest way to reach me is email.</p>
-    <div class="socials reveal">
-      <a class="btn btn-primary" href="mailto:davejohnferras@gmail.com">Email me</a>
-      <a class="btn btn-ghost" href="https://github.com/P1tch-Black" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/daveferras/" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="contact-card reveal">
+      <img src="images/wave-navy.webp" alt="" width="1200" height="750" loading="lazy">
+      <div class="contact-body">
+        <h2>Let's build <em>something.</em></h2>
+        <p>I'm open to internships, student collaborations and freelance work. Email is the fastest way to reach me.</p>
+        <div class="cta">
+          <a class="btn btn-blue" href="mailto:davejohnferras@gmail.com">Email me</a>
+          <a class="btn btn-glass" href="https://github.com/P1tch-Black" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-glass" href="https://www.linkedin.com/in/daveferras/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <a class="mail" href="mailto:davejohnferras@gmail.com">davejohnferras@gmail.com</a>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>© <span id="yr"></span> Dave John Ferras · Built with HTML, CSS &amp; JavaScript</footer>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="yr"></span> Dave John Ferras</span>
+    <span>Built with HTML, CSS &amp; JavaScript</span>
+  </div>
+</footer>
 
 <script src="js/script.js" defer></script>
+<script src="js/cursor.js" defer></script>
 </body>
 </html>
