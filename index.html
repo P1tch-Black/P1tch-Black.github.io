@@ -8,27 +8,78 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://p1tch-black.github.io/">
 <meta property="og:title" content="Dave John Ferras · Computer Engineering Portfolio">
-<meta property="og:description" content="Computer Engineering student at LPU Davao. Projects in Python, Java, data and electronics.">
+<meta property="og:description" content="Computer and software engineer. Projects in Python, Java, data and electronics.">
 <meta property="og:image" content="https://p1tch-black.github.io/images/og-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dave John Ferras · Computer and software engineer portfolio">
+<meta property="og:image:alt" content="Dave. · Computer and software engineer · p1tch-black.github.io">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://p1tch-black.github.io/images/og-preview.jpg">
-<meta name="theme-color" content="#f9f7fb">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#f9f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0a1c" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+document.documentElement.classList.add('js');
+(function () { var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t; })();
+</script>
 </head>
 <body>
+
+<!-- First-visit preloader: badge scan (once per visit, skipped with reduced motion) -->
+<div class="preload" id="preload" aria-hidden="true">
+  <div class="pl-card"><div class="pl-slot"></div><div class="pl-ph" id="plPh">DJF</div><div class="pl-ln"><i></i></div><div class="pl-ln w2"><i></i></div><div class="pl-ln w3"><i></i></div><div class="pl-bars" id="plBars"></div><span class="pl-scan"></span></div>
+  <div class="pl-status" id="plStatus">scanning ID…</div>
+  <button class="pl-skip" id="plSkip" type="button" tabindex="-1">skip</button>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('preload'), seen = false;
+  try { seen = sessionStorage.getItem('introSeen'); } catch (e) {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
+  window.__preloading = true;
+  document.documentElement.classList.add('preloading');
+  var st = document.getElementById('plStatus'), ph = document.getElementById('plPh'), bars = document.getElementById('plBars');
+  var lines = el.querySelectorAll('.pl-ln i'), timers = [], done = false;
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function finish() {
+    if (done) return; done = true;
+    timers.forEach(clearTimeout);
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    el.classList.add('done');
+    document.documentElement.classList.remove('preloading');
+    window.__preloading = false;
+    dispatchEvent(new Event('preloaderdone'));
+    setTimeout(function () { el.remove(); }, 700);
+  }
+  at(400, function () { lines[0].style.width = '100%'; st.textContent = 'DJF-2026 · reading…'; });
+  at(900, function () { lines[1].style.width = '100%'; ph.classList.add('on'); });
+  at(1400, function () { lines[2].style.width = '100%'; bars.classList.add('on'); });
+  at(1900, function () { st.innerHTML = '<b>● access granted</b> · welcome'; });
+  at(2500, finish);
+  at(6000, finish); // safety net
+  el.addEventListener('click', finish);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') finish(); });
+})();
+</script>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="#top" class="logo" aria-label="Dave Ferras, back to top">Dave<span>.</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
@@ -44,42 +95,72 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <canvas class="hero-wave" id="heroWave" aria-hidden="true"></canvas>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <span class="hreg tl"></span><span class="hreg tr"></span><span class="hreg bl"></span><span class="hreg br"></span>
+  <span class="hmeta m1">07.07°N 125.61°E · Davao</span>
+  <span class="hmeta m2">portfolio / v4.0</span>
 
-  <div class="wrap hero-c">
-    <div class="hero-top">
+  <div class="hero-grid">
+    <div class="hero-copy">
       <span class="pill load" style="--d:0"><i></i>Open to internships</span>
-      <p class="hello load" style="--d:1">Hey, I'm Dave,</p>
+      <p class="kicker load" style="--d:1">Computer <em class="grad-text" style="font: italic 400 1.15em/1 var(--serif)">&amp; software</em> engineer <span>· LPU Davao</span></p>
+      <h1 class="load" style="--d:2">Making the<br>complex <em class="grad-text">visible.</em></h1>
+      <p class="hint load" style="--d:3">fig. 01 · drag the badge, tap to flip it</p>
+      <p class="lead load" style="--d:4">I'm <strong>Dave</strong>, a 2nd-year Computer Engineering student. I build tools that turn algorithms, circuits and data into something you can see.</p>
+      <div class="cta load" style="--d:5"><a class="btn btn-blue" href="#projects">See my projects</a><a class="btn btn-line" href="https://github.com/P1tch-Black" target="_blank" rel="noopener">GitHub</a></div>
     </div>
 
-    <h1 class="title">
-      <span class="line t-computer"><span class="load-up" style="--d:2">Computer</span></span>
-      <span class="line t-software"><span class="load-up serif" style="--d:3">&amp; software</span></span>
-      <span class="line t-engineer"><span class="load-up" style="--d:4">Engineer</span></span>
-    </h1>
+    <div class="stage load" id="stage" style="--d:2">
+      <svg class="strap" id="strap" aria-hidden="true">
+        <defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs>
+        <line class="band" id="band"/>
+        <path id="bandPath" fill="none"/>
+        <text class="print"><textPath href="#bandPath" id="print" startOffset="0">DAVE FERRAS · COMPUTER ENGINEERING · LPU DAVAO · DAVE FERRAS · COMPUTER ENGINEERING · LPU DAVAO · </textPath></text>
+        <rect class="clip" id="clip" width="18" height="24" rx="5"/>
+      </svg>
 
-    <figure class="arch">
-      <div class="arch-frame">
-        <img class="arch-bg" src="images/wave-navy.webp" alt="" width="1200" height="750">
-        <img class="arch-photo" src="images/dave-john-ferras.webp" alt="Dave John Ferras in his LPU Davao uniform, smiling and making a peace sign" width="640" height="959">
+      <div class="idb" id="badge" role="button" tabindex="0" aria-label="Dave John Ferras's ID badge. Press to flip it.">
+        <div class="idflip">
+          <div class="idface idfront">
+            <div class="idslot"></div>
+            <div class="idorg"><span>LPU DAVAO</span><span>COMPUTER ENGINEERING</span></div>
+            <div class="idshot"><img class="bg" src="images/wave-navy.webp" alt=""><img class="me" src="images/dave-john-ferras.webp" alt="Dave John Ferras" draggable="false"><span class="chipset"></span></div>
+            <p class="idname">Dave John Ferras</p>
+            <p class="idrole">Computer <em>&amp; software</em> engineer</p>
+            <div class="idfields">
+              <div>ID<b>DJF-2026</b></div>
+              <div>YEAR<b>2nd · BS CpE</b></div>
+              <div>BASE<b>Davao, PH</b></div>
+              <div>STATUS<b class="ok">Open to work</b></div>
+            </div>
+            <div class="idbar"><i></i><span>DJF-2026</span></div>
+            <span class="idholo"></span>
+          </div>
+          <div class="idface idback">
+            <div class="idslot"></div>
+            <div class="idorg"><span>ACCESS</span><span>ALL PROJECTS</span></div>
+            <h3>Currently building</h3>
+            <p>Lab inventory system · CPE 116</p>
+            <ul>
+              <li><b>Project lead</b>AlgoLens · DSA visualizer</li>
+              <li><b>Stack</b><span class="stackchips"><span>Python</span><span>Java</span><span>TypeScript</span><span>Circuits</span></span></li>
+              <li><b>Reach me</b>davejohnferras@gmail.com</li>
+            </ul>
+            <div class="foot">If found, please return to the internship you're hiring for.</div>
+            <span class="idholo"></span>
+          </div>
+        </div>
       </div>
-    </figure>
-
-    <div class="hero-left">
-      <p class="lead load" style="--d:5">2nd-year Computer Engineering student at LPU Davao. I build tools that make complicated things easy to see, from algorithm visualizers to circuits on a breadboard.</p>
-      <div class="cta load" style="--d:6">
-        <a href="#projects" class="btn btn-dark">See my projects</a>
-        <a href="https://github.com/P1tch-Black" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
-      </div>
+      <span class="idtap"><i></i>drag · tap</span>
     </div>
-
-    <dl class="hero-stats">
-      <div><dt><span class="count" data-to="6">0</span></dt><dd>projects so far</dd></div>
-      <div><dt><span class="count" data-to="3">0</span></dt><dd>languages I build with</dd></div>
-      <div><dt><span class="count" data-to="2">0</span><sup>nd</sup></dt><dd>year in BS CpE</dd></div>
-      <div><dt><span class="count" data-to="1">0</span></dt><dd>remote client role</dd></div>
-    </dl>
   </div>
+
+  <dl class="hero-bar load" style="--d:6">
+    <div><dt><span class="count" data-to="6">0</span></dt><dd>Projects<br>built</dd></div>
+    <div><dt><span class="count" data-to="3">0</span></dt><dd>Languages<br>I use</dd></div>
+    <div><dt><span class="count" data-to="2">0</span><sup>nd</sup></dt><dd>Year in<br>BS CpE</dd></div>
+    <div><dt><span class="count" data-to="1">0</span></dt><dd>Remote<br>client role</dd></div>
+  </dl>
 </header>
 
 <!-- WHAT I DO -->
@@ -105,7 +186,7 @@
 </section>
 
 <!-- ABOUT (bento) -->
-<section id="about" class="section">
+<section id="about" class="section" data-wave="left">
   <div class="wrap">
     <h2 class="section-title reveal">About <em>me</em></h2>
     <div class="bento">
@@ -121,6 +202,11 @@
           <span class="tile-label">Based in</span>
           <strong>Davao City,<br>Philippines</strong>
           <span class="clock"><span id="clock">--:--</span> local time</span>
+        </div>
+        <div class="sky" aria-hidden="true">
+          <svg viewBox="0 0 120 64"><path class="arc" d="M6 58 A54 54 0 0 1 114 58"/><line x1="0" y1="58" x2="120" y2="58"/></svg>
+          <i class="orb" id="orb"></i>
+          <span class="sky-label" id="skyLabel">Daytime in Davao</span>
         </div>
       </article>
 
@@ -153,7 +239,7 @@
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="section section-navy">
+<section id="skills" class="section section-navy" data-wave="right">
   <div class="wrap">
     <h2 class="section-title reveal">What I <em>work with</em></h2>
     <p class="section-lead reveal">An honest checklist I keep updating as I learn.</p>
@@ -187,22 +273,22 @@
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" class="section">
+<section id="projects" class="section" data-wave="bottom">
   <div class="wrap">
     <h2 class="section-title reveal">Things <em>I've built</em></h2>
     <p class="section-lead reveal">School projects and labs I'm proud of, each one a step up from the last.</p>
 
     <article class="feature reveal">
       <div class="feature-copy">
-        <span class="kind">Featured · DSA final project</span>
+        <span class="kind">Featured · DSA final project · Project lead &amp; front-end lead</span>
         <h3>AlgoLens</h3>
-        <p>An interactive desktop app that animates data structures and algorithms step by step, so students can see what's happening inside the code.</p>
+        <p>An interactive desktop app that animates data structures and algorithms step by step, so students can see what's happening inside the code. I led the team and the front end: I wrote our design guide, shaped the app's look and structure, and built the animated splash and loading screen.</p>
         <ul>
+          <li>Covers sorting, linked lists, stacks, queues, trees and Dijkstra's</li>
           <li>Live code panel that highlights the line currently running</li>
-          <li>Playback controls and shortcuts to pause, step and replay</li>
-          <li>Modular design, so a new topic is one new logic file</li>
+          <li>Playback controls, keyboard shortcuts and light/dark mode</li>
         </ul>
-        <div class="tags"><span>Python</span><span>Flet</span><span>DSA</span><span>Team project</span></div>
+        <div class="tags"><span>Python</span><span>Flet</span><span>DSA</span><span>Team lead</span></div>
         <a class="btn btn-light" href="https://github.com/P1tch-Black/Algo_Visualizer" target="_blank" rel="noopener">View repository</a>
       </div>
       <div class="sorter" id="sorter" aria-label="Animated bubble sort, like the visualizations in AlgoLens" role="img">
@@ -213,30 +299,47 @@
 
     <div class="cards">
       <article class="card reveal">
+        <div class="prev prev-board" role="img" aria-label="A sprint board with tasks moving from To do to Done">
+          <div class="col"><b>To do</b><i></i><i></i><i class="mover"></i></div>
+          <div class="col"><b>Doing</b><i></i></div>
+          <div class="col"><b>Done</b><i></i></div>
+          <span class="lbl">Sprint 1 of 3</span>
+        </div>
         <div class="card-head"><span class="kind">CPE 116 · Software Design</span><span class="badge wip">In planning</span></div>
         <h3>Laboratory Inventory Tracking System</h3>
         <p>A web system for tracking equipment and supplies across campus laboratories, which have no shared tracking system yet. Picked through a weighted scoring matrix, with requirements gathered from lab technicians and scoped as a 3-sprint MVP.</p>
         <div class="tags"><span>System design</span><span>Requirements</span><span>Web</span></div>
       </article>
       <article class="card reveal">
+        <div class="prev"><canvas data-preview="psu" role="img" aria-label="Animated output voltage sweeping from 1.25 to 16 volts as the knob turns"></canvas><span class="lbl">V out</span></div>
         <div class="card-head"><span class="kind">Electric Circuits</span><span class="badge">Completed</span></div>
         <h3>Variable Regulated DC Power Supply</h3>
         <p>A bench supply that turns 220V AC into adjustable DC: transformer, bridge rectifier, 2200µF filter and an LM317 regulator from about 1.25V to 16V, built and checked stage by stage.</p>
         <div class="tags"><span>LM317</span><span>Analog</span><span>Breadboard</span></div>
       </article>
       <article class="card reveal">
+        <div class="prev"><canvas data-preview="roots" role="img" aria-label="Bisection and false position narrowing in on the root of a curve"></canvas><span class="lbl">bisection vs false position</span></div>
         <div class="card-head"><span class="kind">Numerical Methods</span><span class="badge">Completed</span></div>
         <h3>Root-Finding &amp; Error Analysis Toolkit</h3>
         <p>Python programs and matching Excel workbooks that measure numerical error and compare bisection (10 iterations) against false position (4 iterations).</p>
         <div class="tags"><span>Python</span><span>Excel</span><span>Math</span></div>
       </article>
       <article class="card reveal">
+        <div class="prev prev-login" role="img" aria-label="A login form being filled in">
+          <div class="mock">
+            <span class="field"><em class="typed" data-text="dave.ferras"></em></span>
+            <span class="field"><em class="typed pw" data-text="••••••••"></em></span>
+            <span class="go">Sign in</span>
+          </div>
+          <span class="lbl">Login.fxml</span>
+        </div>
         <div class="card-head"><span class="kind">Object-Oriented Programming</span><span class="badge">Completed</span></div>
         <h3>JavaFX Login Interface</h3>
         <p>A login screen built with FXML, CSS and a controller class, structured as a Maven project in NetBeans, with layout, styling and logic kept separate.</p>
         <div class="tags"><span>Java</span><span>JavaFX</span><span>Maven</span></div>
       </article>
       <article class="card card-wide reveal">
+        <div class="prev"><canvas data-preview="loan" role="img" aria-label="A loan balance going down month by month as payments are applied"></canvas><span class="lbl">balance over time</span></div>
         <div class="card-head"><span class="kind">Personal project</span><span class="badge wip">In progress</span></div>
         <h3>Loan Management System</h3>
         <p>A web app for managing a small lending business's loans, based on what I've learned doing loan administration. The goal is to move records, payments and balances out of scattered spreadsheets and into one place.</p>
@@ -247,10 +350,11 @@
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience" class="section section-tight">
+<section id="experience" class="section section-tight" data-wave="corner">
   <div class="wrap">
     <h2 class="section-title reveal">Work <em>&amp; study</em></h2>
-    <div class="timeline">
+    <div class="timeline" id="timeline">
+      <span class="rail" aria-hidden="true"><i id="railFill"></i></span>
       <article class="tl reveal">
         <span class="when">Present</span>
         <div>
@@ -279,22 +383,29 @@
 <!-- CONTACT -->
 <section id="contact" class="section section-tight">
   <div class="wrap">
-    <div class="contact-card reveal">
+    <div class="contact-card reveal" id="contactCard">
       <img src="images/wave-navy.webp" alt="" width="1200" height="750" loading="lazy">
+      <canvas class="dots" id="contactDots" aria-hidden="true"></canvas>
       <div class="contact-body">
         <h2>Let's build <em>something.</em></h2>
         <p>I'm open to internships, student collaborations and freelance work. Email is the fastest way to reach me.</p>
         <div class="cta">
           <a class="btn btn-blue" href="mailto:davejohnferras@gmail.com">Email me</a>
+          <button class="btn btn-glass" id="copyEmail" type="button" data-email="davejohnferras@gmail.com">Copy email</button>
           <a class="btn btn-glass" href="https://github.com/P1tch-Black" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-glass" href="https://www.linkedin.com/in/daveferras/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <a class="mail" href="mailto:davejohnferras@gmail.com">davejohnferras@gmail.com</a>
+        <p class="copied" id="copied" role="status" aria-live="polite"></p>
       </div>
     </div>
   </div>
 </section>
 </main>
+
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top">
+  <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="track" cx="22" cy="22" r="19"/><circle class="ring" id="topRing" cx="22" cy="22" r="19"/><path class="arrow" d="M22 28V16M16 21l6-6 6 6"/></svg>
+</a>
 
 <footer class="footer">
   <div class="wrap footer-inner">
@@ -305,5 +416,8 @@
 
 <script src="js/script.js" defer></script>
 <script src="js/cursor.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script src="js/extras.js" defer></script>
+<script src="js/waves.js" defer></script>
 </body>
 </html>

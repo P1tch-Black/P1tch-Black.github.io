@@ -13,10 +13,15 @@
     root.classList.add('ready');
     countUp();
   }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => requestAnimationFrame(start));
+  function boot() {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(start));
+    }
+    setTimeout(start, 1200); // fallback if fonts are slow
   }
-  setTimeout(start, 1200); // fallback if fonts are slow
+  // wait for the first-visit preloader, if it is showing
+  if (window.__preloading) addEventListener('preloaderdone', boot, { once: true });
+  else boot();
 
   /* ---------- Count-up stats ---------- */
   function countUp() {
@@ -250,5 +255,180 @@
     } else {
       restart();
     }
+  }
+
+  /* ---------- Project previews (run only while on screen) ---------- */
+  (function previews() {
+    const css = () => getComputedStyle(root);
+    const col = name => css().getPropertyValue(name).trim();
+
+    function fit(cv) {
+      const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) {
+        cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      }
+      const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0);
+      return [x, r.width, r.height];
+    }
+    function grad(x, w) {
+      const g = x.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, col('--a1')); g.addColorStop(1, col('--a2'));
+      return g;
+    }
+
+    // Power supply: AC in, rectified, then the smoothed DC level that follows the knob
+    function drawPsu(cv, t) {
+      const [x, w, h] = fit(cv); x.clearRect(0, 0, w, h);
+      const v = 1.25 + (16 - 1.25) * (0.5 - 0.5 * Math.cos(t / 1600));
+      const base = h - 22, top = 40, span = base - top;
+      const y = val => base - (val / 20) * span;
+      x.lineWidth = 1; x.strokeStyle = 'rgba(255,255,255,.08)';
+      [0, 5, 10, 15, 20].forEach(k => { x.beginPath(); x.moveTo(14, y(k)); x.lineTo(w * .62, y(k)); x.stroke(); });
+      // rectified ripple (raw ~19V)
+      x.strokeStyle = 'rgba(255,255,255,.28)'; x.beginPath();
+      for (let i = 0; i <= w * .62 - 14; i += 2) {
+        const p = (i + t * .08) / 22;
+        const raw = 18.4 + 1.1 * Math.abs(Math.sin(p));
+        i ? x.lineTo(14 + i, y(raw)) : x.moveTo(14, y(raw));
+      }
+      x.stroke();
+      // regulated output
+      x.strokeStyle = grad(x, w); x.lineWidth = 3; x.beginPath();
+      x.moveTo(14, y(v)); x.lineTo(w * .62, y(v)); x.stroke();
+      // readout
+      x.fillStyle = '#fff'; x.font = '600 34px Anton, Impact, sans-serif'; x.textAlign = 'right';
+      x.fillText(v.toFixed(2) + ' V', w - 16, h / 2 + 10);
+      x.font = '12px Inter, sans-serif'; x.fillStyle = col('--on-navy');
+      x.fillText('range 1.25 to 16 V', w - 16, h / 2 + 30);
+      x.textAlign = 'left';
+    }
+
+    // Root finding: both methods narrow in on the root of f(x) = x^3 - x - 2
+    const f = q => q * q * q - q - 2;
+    function steps(method) {
+      let a = 1, b = 2; const out = [[a, b]];
+      for (let k = 0; k < 10; k++) {
+        const c = method === 'bis' ? (a + b) / 2 : b - f(b) * (b - a) / (f(b) - f(a));
+        if (f(a) * f(c) < 0) b = c; else a = c;
+        out.push([a, b, c]);
+      }
+      return out;
+    }
+    const BIS = steps('bis'), FP = steps('fp');
+    function drawRoots(cv, t) {
+      const [x, w, h] = fit(cv); x.clearRect(0, 0, w, h);
+      const X0 = .9, X1 = 2.1, Y0 = -3, Y1 = 8;
+      const px = q => 14 + (q - X0) / (X1 - X0) * (w - 28);
+      const py = q => h - 18 - (q - Y0) / (Y1 - Y0) * (h - 50);
+      x.strokeStyle = 'rgba(255,255,255,.15)'; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(14, py(0)); x.lineTo(w - 14, py(0)); x.stroke();
+      x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 2; x.beginPath();
+      for (let q = X0; q <= X1; q += .01) { q === X0 ? x.moveTo(px(q), py(f(q))) : x.lineTo(px(q), py(f(q))); }
+      x.stroke();
+      const k = Math.floor(t / 700) % 13; // step index, with a pause at the end
+      const kb = Math.min(k, 10), kf = Math.min(k, 4);
+      [[BIS, kb, col('--a1'), 0], [FP, kf, col('--a2'), 1]].forEach(([S, i, c, row]) => {
+        const [a, b] = S[i];
+        x.fillStyle = c; x.globalAlpha = .22;
+        x.fillRect(px(a), 54 + row * 10, Math.max(2, px(b) - px(a)), h - 74 - row * 10);
+        x.globalAlpha = 1; x.fillRect(px(a), 54 + row * 10, Math.max(2, px(b) - px(a)), 4);
+      });
+      x.font = '12px Inter, sans-serif'; x.textAlign = 'right';
+      x.fillStyle = col('--a1'); x.fillText('bisection ' + kb + '/10', w - 14, 20);
+      x.fillStyle = col('--a2'); x.fillText('false position ' + kf + '/4', w - 14, 38);
+      x.textAlign = 'left';
+    }
+
+    // Loan: balance stepping down as monthly payments are applied
+    function drawLoan(cv, t) {
+      const [x, w, h] = fit(cv); x.clearRect(0, 0, w, h);
+      const N = 24, shown = Math.min(N, Math.floor(t / 180) % (N + 10));
+      let bal = 100; const pts = [];
+      for (let m = 0; m <= N; m++) { pts.push(bal); bal = bal * 1.012 - 5.2; if (bal < 0) bal = 0; }
+      const px = m => 16 + m / N * (w - 32), py = v => h - 18 - v / 110 * (h - 50);
+      for (let m = 0; m < shown; m++) {
+        x.fillStyle = 'rgba(255,255,255,.10)';
+        x.fillRect(px(m) + 2, py(pts[m]), Math.max(2, (w - 32) / N - 4), h - 18 - py(pts[m]));
+      }
+      x.strokeStyle = grad(x, w); x.lineWidth = 3; x.lineJoin = 'round'; x.beginPath();
+      for (let m = 0; m <= shown; m++) { m ? x.lineTo(px(m), py(pts[m])) : x.moveTo(px(m), py(pts[m])); }
+      x.stroke();
+      const m = Math.max(0, Math.min(shown, N));
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(px(m), py(pts[m]), 4, 0, Math.PI * 2); x.fill();
+      x.font = '12px Inter, sans-serif'; x.fillStyle = col('--on-navy'); x.textAlign = 'right';
+      x.fillText('month ' + m + ' · payment applied', w - 14, 22); x.textAlign = 'left';
+    }
+
+    const draws = { psu: drawPsu, roots: drawRoots, loan: drawLoan };
+    const items = [];
+    document.querySelectorAll('canvas[data-preview]').forEach(cv => {
+      items.push({ el: cv, draw: draws[cv.dataset.preview], on: false });
+    });
+
+    // Login mock: type the fields, press the button, repeat
+    const login = document.querySelector('.prev-login');
+    let loginTimer = null;
+    function runLogin() {
+      const fields = login.querySelectorAll('.typed'), go = login.querySelector('.go');
+      fields.forEach(f => f.textContent = '');
+      let fi = 0, ci = 0;
+      (function type() {
+        if (fi >= fields.length) {
+          go.classList.add('press');
+          loginTimer = setTimeout(() => { go.classList.remove('press'); loginTimer = setTimeout(runLogin, 1600); }, 260);
+          return;
+        }
+        const txt = fields[fi].dataset.text;
+        fields[fi].textContent = txt.slice(0, ++ci);
+        if (ci >= txt.length) { fi++; ci = 0; loginTimer = setTimeout(type, 400); }
+        else loginTimer = setTimeout(type, 90);
+      })();
+    }
+    function stopLogin() { clearTimeout(loginTimer); }
+
+    const board = document.querySelector('.prev-board');
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(it => it.draw(it.el, 3000));
+      login.querySelectorAll('.typed').forEach(f => f.textContent = f.dataset.text);
+      addEventListener('resize', () => items.forEach(it => it.draw(it.el, 3000)));
+      return;
+    }
+
+    const vis = new IntersectionObserver(entries => entries.forEach(e => {
+      const it = items.find(i => i.el === e.target);
+      if (it) it.on = e.isIntersecting;
+      if (e.target === login) { stopLogin(); if (e.isIntersecting) runLogin(); }
+      if (e.target === board) board.classList.toggle('play', e.isIntersecting);
+    }), { threshold: 0.2 });
+    items.forEach(it => vis.observe(it.el));
+    vis.observe(login); vis.observe(board);
+
+    items.forEach(it => it.draw(it.el, 3000));
+    (function loop(now) {
+      items.forEach(it => { if (it.on) it.draw(it.el, now); });
+      requestAnimationFrame(loop);
+    })(performance.now());
+  })();
+
+  /* ---------- Copy email ---------- */
+  const copyBtn = document.getElementById('copyEmail');
+  const copied = document.getElementById('copied');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const email = copyBtn.dataset.email;
+      const say = msg => { copied.textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => { copied.textContent = ''; }, 2600); };
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        say(ok ? 'Email copied.' : 'Copy didn\'t work here. My email is ' + email);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(() => say('Email copied.'), fallback);
+      } else fallback();
+    });
   }
 })();
