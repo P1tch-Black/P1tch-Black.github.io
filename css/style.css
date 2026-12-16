@@ -754,3 +754,92 @@ body { transition: background-color .4s, color .4s; }
 .pl-status { font: 400 12px/1.6 var(--mono); color: #b9aecb; }
 .pl-status b { color: #6ee7a0; font-weight: 500; }
 .pl-skip { position: absolute; top: 18px; right: 18px; background: none; border: 1px solid rgba(255,255,255,.15); color: #8c82a3; font: 400 11px var(--mono); padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+
+/* =========================================================
+   Blueprint mode (js/blueprint.js)
+   ========================================================= */
+.bp-btn { order: 3; margin-left: 16px; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.bp-btn + .theme-btn { margin-left: 8px; }
+.bp-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.bp-btn[aria-pressed="true"] { background: var(--bp); border-color: var(--bp); color: var(--bp-ink); }
+@media (max-width: 900px) { .bp-btn { margin-left: auto; } .bp-btn + .theme-btn { margin-left: 6px; } }
+
+/* Blueprint keeps the current light/dark theme; it only adds grid + annotations */
+:root { --bp: #6d4ad8; --bp-ink: #ffffff; --bp-grid: rgba(109,74,216,.09); --bp-grid-2: rgba(109,74,216,.04); }
+[data-theme="dark"] { --bp: #b9a4ff; --bp-ink: #150d24; --bp-grid: rgba(185,164,255,.09); --bp-grid-2: rgba(185,164,255,.035); }
+[data-blueprint="on"] body {
+  background-image:
+    linear-gradient(var(--bp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid-2) 1px, transparent 1px), linear-gradient(90deg, var(--bp-grid-2) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+[data-blueprint="on"] :is(.tile, .card, .skill-panel, .contact-card, .feature, .hero-bar, .nav-inner) { border-style: dashed !important; }
+
+.bp-layer { position: absolute; left: 0; top: 0; width: 100%; z-index: 40; pointer-events: none; }
+.bp-box { position: absolute; border: 1px dashed var(--bp); pointer-events: none; animation: bpIn .5s var(--ease) both; animation-delay: calc(var(--i) * 25ms); }
+.bp-box.bp-fixed { position: fixed; z-index: 60; }
+@keyframes bpIn { from { opacity: 0; transform: scale(.985); } }
+.bp-tag { position: absolute; left: -1px; top: -21px; font: 500 10px/1 var(--mono); color: var(--bp-ink); background: var(--bp); padding: 4px 6px; border-radius: 3px 3px 0 0; white-space: nowrap; letter-spacing: .03em; }
+.bp-spec { position: absolute; right: -1px; bottom: -19px; font: 400 10px/1 var(--mono); color: var(--bp); background: var(--bg); border: 1px solid var(--bp); padding: 3px 6px; border-radius: 0 0 3px 3px; white-space: nowrap; }
+.bp-w { position: absolute; left: 0; right: 0; top: -9px; height: 1px; background: var(--bp); opacity: .8; }
+.bp-w::before, .bp-w::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--bp); }
+.bp-w::before { left: 0; } .bp-w::after { right: 0; }
+.bp-w i { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); font: 400 10px/1 var(--mono); font-style: normal; color: var(--bp); background: var(--bg); padding: 1px 5px; }
+.bp-h { position: absolute; top: 0; bottom: 0; right: -10px; width: 1px; background: var(--bp); opacity: .8; }
+.bp-h::before, .bp-h::after { content: ""; position: absolute; left: -4px; width: 9px; height: 1px; background: var(--bp); }
+.bp-h::before { top: 0; } .bp-h::after { bottom: 0; }
+.bp-h i { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); font: 400 10px/1 var(--mono); font-style: normal; color: var(--bp); background: var(--bg); padding: 1px 5px; white-space: nowrap; }
+.bp-legend { position: fixed; right: 22px; top: 96px; z-index: 60; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border: 1px solid var(--bp); background: var(--nav-bg); backdrop-filter: blur(8px); color: var(--ink); font: 400 11px/1.4 var(--mono); border-radius: 6px; animation: bpIn .4s var(--ease) both; }
+.bp-legend b { color: var(--bp); font-weight: 500; }
+
+@media (max-width: 700px) { .bp-legend { display: none; } }
+
+/* ---------- Nav: keep Blueprint + theme buttons together ---------- */
+.nav-inner { justify-content: flex-start; }
+.nav-links { margin-left: auto; }
+.bp-btn { margin-left: 22px; }
+.bp-btn + .theme-btn { margin-left: 6px; }
+@media (max-width: 900px) { .nav-links { margin-left: 0; } .bp-btn { margin-left: auto; } }
+
+/* ---------- Primary buttons: one base colour per theme, one gradient hover ---------- */
+:root { --pb-bg: var(--ink); --pb-fg: #fff; --pb-hover: linear-gradient(120deg, #f43f5e, #8b5cf6); --pb-hfg: #fff; }
+[data-theme="dark"] { --pb-bg: #fff; --pb-fg: #150d24; --pb-hover: linear-gradient(120deg, #fda4af, #c4b5fd); --pb-hfg: #150d24; }
+/* on the dark panels (featured project, contact card) the light-mode base flips to white */
+:root:not([data-theme="dark"]) :is(.feature, .contact-card) { --pb-bg: #fff; --pb-fg: #150d24; }
+
+:root :is(.btn-blue, .btn-dark, .btn-light), :root .nav-links .nav-cta {
+  background: var(--pb-bg); color: var(--pb-fg);
+  position: relative; isolation: isolate; overflow: hidden;
+  transition: transform .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease);
+}
+:root :is(.btn-blue, .btn-dark, .btn-light)::before, :root .nav-links .nav-cta::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--pb-hover); background-size: 200% 100%; background-position: 0 0;
+  opacity: 0; transition: opacity .35s var(--ease), background-position .8s var(--ease);
+}
+:root :is(.btn-blue, .btn-dark, .btn-light):is(:hover, :focus-visible), :root .nav-links .nav-cta:is(:hover, :focus-visible) {
+  background: var(--pb-bg); color: var(--pb-hfg);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, #8b5cf6 70%, transparent);
+}
+:root :is(.btn-blue, .btn-dark, .btn-light):is(:hover, :focus-visible)::before, :root .nav-links .nav-cta:is(:hover, :focus-visible)::before {
+  opacity: 1; background-position: 100% 0;
+}
+/* magnetic cursor: over a button, show a thin ring instead of the tinted blob */
+[data-cursor="magnetic"]:has(:is(.btn, .nav-cta):hover).cur-hover .cur-ring::before {
+  background: transparent; border: 1.5px solid color-mix(in srgb, var(--a2) 55%, transparent);
+}
+@media (prefers-reduced-motion: reduce) { :root :is(.btn-blue, .btn-dark, .btn-light)::before, :root .nav-links .nav-cta::before { transition: none; } }
+
+/* ---------- Secondary buttons: matching gradient hover, softer ---------- */
+:root { --sb-hover: linear-gradient(120deg, #f43f5e, #8b5cf6); --sb-border: #a78bfa; }
+[data-theme="dark"], :root:not([data-theme="dark"]) .contact-card { --sb-hover: linear-gradient(120deg, #fda4af, #c4b5fd); --sb-border: #c4b5fd; }
+:root :is(.btn-line, .btn-glass) { position: relative; isolation: isolate; overflow: hidden; transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+:root :is(.btn-line, .btn-glass)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--sb-hover); background-size: 200% 100%; background-position: 0 0;
+  opacity: 0; transition: opacity .35s var(--ease), background-position .8s var(--ease);
+}
+:root :is(.btn-line, .btn-glass):is(:hover, :focus-visible) { border-color: var(--sb-border); box-shadow: 0 10px 26px -14px color-mix(in srgb, #8b5cf6 70%, transparent); }
+:root :is(.btn-line, .btn-glass):is(:hover, :focus-visible)::before { opacity: .16; background-position: 100% 0; }
+:root .btn-glass:is(:hover, :focus-visible) { background: rgba(255,255,255,.08); }
+@media (prefers-reduced-motion: reduce) { :root :is(.btn-line, .btn-glass)::before { transition: none; } }
